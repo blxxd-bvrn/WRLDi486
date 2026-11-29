@@ -187,6 +187,8 @@ APPDEF apps[] = {
     {"HANGMAN",  "Hangman",         "HANGMAN",  hangman_main,  1},
     {"WRLDINFO", "System Info",     "SYSINFO",  sysinfo_main,  1},
     {"MUSIC",    "Classic WRLD Music Maker", "MUSIC", music_main, 1},
+    {"SOUNDREC", "Sound Recorder",  "SOUNDREC", sndrec_main,   0},
+    {"MPLAYER",  "Media Player",    "MPLAYER",  mplayer_main,  1},
     {"TASKMAN",  "Task List",       "TASKMAN",  taskman_main,  1},
     {NULL, NULL, NULL, NULL, 0}
 };
@@ -238,7 +240,9 @@ int open_document(const char *path)
         sprintf(cmd, "NOTEPAD %s", path);
     else if (!strcmp(ext, "BMP")) sprintf(cmd, "PBRUSH %s", path);
     else if (!strcmp(ext, "CAL")) sprintf(cmd, "CALENDAR %s", path);
-    else if (!strcmp(ext, "WMM") || !strcmp(ext, "MID")) sprintf(cmd, "MUSIC %s", path);
+    else if (!strcmp(ext, "WMM")) sprintf(cmd, "MUSIC %s", path);
+    else if (!strcmp(ext, "WAV")) sprintf(cmd, "SOUNDREC %s", path);
+    else if (!strcmp(ext, "MID") || !strcmp(ext, "RMI")) sprintf(cmd, "MPLAYER %s", path);
     else {
         msgbox(active, "No application is associated with this file.\n\nChoose Associate from File Manager's File menu to create an association.",
                "Error", MB_OK | MB_ICONEXCLAM);
@@ -269,6 +273,7 @@ WINDOW *app_run(const char *cmd, const char *dir)
             if (w) {
                 if (w->state == WST_MIN) wm_restore(w);
                 wm_activate(w);
+                if (args[0] && !strcmp(a->exe, "MPLAYER")) a->run(args);
                 return w;
             }
         }
@@ -374,7 +379,7 @@ int run_dos(const char *cmd, const char *dir)
         char m[200];
         sprintf(m, "WRLDi486 was not started with WRLD.BAT, so %s will run in the remaining conventional memory.\n\nContinue?", path_file(exe));
         if (msgbox(active, m, "MS-DOS Application", MB_OKCANCEL | MB_ICONINFO) != IDOK) return 0;
-        snd_done();
+        snd_shutdown();
         wav_stop();
         in_done();
         g_done();
@@ -409,7 +414,7 @@ int run_dos(const char *cmd, const char *dir)
     fclose(f);
     session_save();
     wav_stop();
-    snd_done();
+    snd_shutdown();
     ems_done();
     exit_code = 2;
     wm_quit = 3;
@@ -685,7 +690,7 @@ int main(int argc, char **argv)
         for (i = 0; i < n; i++) if (wm_isvalid(list[i])) wm_destroy(list[i]);
     }
     wav_stop();
-    snd_done();
+    snd_shutdown();
     ems_done();
     ini_close(cfg);
     {

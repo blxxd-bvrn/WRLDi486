@@ -256,6 +256,10 @@ long mm_songend(MSONG *s)
         x = ((long)s->blk[i].bar + mm_patbars(s, s->blk[i].pat)) * mm_tpbar(s);
         if (x > e) e = x;
     }
+    for (i = 0; i < s->nclip; i++) {
+        x = ((long)s->clip[i].bar + mm_clipbars(s, i)) * mm_tpbar(s);
+        if (x > e) e = x;
+    }
     return e;
 }
 
@@ -267,6 +271,56 @@ int mm_blockat(MSONG *s, int trk, int bar)
     return -1;
 }
 
+/* ------------------------------------------------------------ audio clips (vocals) */
+int mm_clipbars(MSONG *s, int ci)
+{
+    MCLIP *c = &s->clip[ci];
+    long den;
+    int b;
+    if (!c->rate || c->frames <= 0) return 1;
+    den = 60L * c->rate * s->bpb;
+    b = (int)((c->frames * s->tempo + den - 1) / den);
+    return b < 1 ? 1 : b;
+}
+
+int mm_clipat(MSONG *s, int trk, int bar)
+{
+    int i;
+    for (i = s->nclip - 1; i >= 0; i--)
+        if (s->clip[i].trk == trk && bar >= (int)s->clip[i].bar && bar < (int)s->clip[i].bar + mm_clipbars(s, i)) return i;
+    return -1;
+}
+
+void mm_clip_refresh(MSONG *s, int ci)
+{
+    FILE *f = fopen(s->clip[ci].file, "rb");
+    WAVINFO wi;
+    s->clip[ci].frames = 0;
+    if (!f) return;
+    if (wav_info(f, &wi)) { s->clip[ci].frames = wi.frames; s->clip[ci].rate = wi.rate; }
+    fclose(f);
+}
+
+int mm_addclip(MSONG *s, const char *file, int trk, int bar)
+{
+    MCLIP *c;
+    if (s->nclip >= MM_CLIPS) return -1;
+    c = &s->clip[s->nclip];
+    memset(c, 0, sizeof(MCLIP));
+    str_ncpy(c->file, file, 80);
+    str_upper(c->file);
+    c->trk = trk; c->bar = bar;
+    mm_clip_refresh(s, s->nclip);
+    s->dirty = 1;
+    return s->nclip++;
+}
+
+void mm_delclip(MSONG *s, int ci)
+{
+    if (ci < 0 || ci >= s->nclip) return;
+    s->clip[ci] = s->clip[--s->nclip];
+    s->dirty = 1;
+}
 int mm_addsound(MSONG *s, int preset)
 {
     if (s->nsnd >= MM_SND) return -1;
@@ -386,6 +440,11 @@ int mm_load(MSONG *s, const char *path)
                 s->trkmute[a[0]] = a[1] & 1;
                 str_ncpy(s->trkname[a[0]], after_fields(line, 3), 12);
             }
+        } else if (!strcmp(tag, "CLIP")) {
+            if (sscanf(line + 4, "%d %d", &a[0], &a[1]) == 2 && a[0] >= 0 && a[0] < MM_TRK && a[1] >= 0 && a[1] < MM_BARS) {
+                const char *fn = after_fields(line, 3);
+                if (*fn) mm_addclip(s, fn, a[0], a[1]);
+            }
         } else if (!strcmp(tag, "BLOCK")) {
             if (sscanf(line + 5, "%d %d %d", &a[0], &a[1], &a[2]) == 3 && a[0] >= 0 && a[0] < MM_TRK &&
                 a[1] >= 0 && a[1] < MM_BARS && a[2] >= 0 && a[2] < MM_PAT && s->nblk < MM_BLK) {
@@ -440,6 +499,7 @@ int mm_save(MSONG *s, const char *path)
             fprintf(f, "N %d %d %u %u %d %d\n", i, p->n[j].ch, p->n[j].start, p->n[j].len, p->n[j].key, p->n[j].vel);
     }
     for (i = 0; i < s->nblk; i++) fprintf(f, "BLOCK %d %d %d\n", s->blk[i].trk, s->blk[i].bar, s->blk[i].pat);
+    for (i = 0; i < s->nclip; i++) fprintf(f, "CLIP %d %d %s\n", s->clip[i].trk, s->clip[i].bar, s->clip[i].file);
     fprintf(f, "END\n");
     err = ferror(f);
     fclose(f);
@@ -800,6 +860,10 @@ static void process_tick(MSONG *s, long t)
         be = bs + (long)s->pat[pi].len * MM_TPS;
         if (t >= bs && t < be) play_pattern_tick(s, pi, t - bs, t, solo);
     }
+    if (!mp.vocal)
+        for (b = 0; b < s->nclip; b++)
+            if ((long)s->clip[b].bar * mm_tpbar(s) == t && !s->trkmute[s->clip[b].trk] && s->clip[b].frames > 0)
+                if (au_play_file(s->clip[b].file, 0) == 1) mp.clipon = 1;
 }
 
 void mm_play(MSONG *s, int mode, long from)
@@ -821,10 +885,21 @@ void mm_play(MSONG *s, int mode, long from)
     mp.t0 = snd_ms();
     mm_setup_midi(s);
     mp.playing = 1;
+    if (mode == 1 && !mp.vocal) {
+        int c;
+        for (c = 0; c < s->nclip; c++) {
+            long cs = (long)s->clip[c].bar * mm_tpbar(s);
+            if (from > cs && from < cs + (long)mm_clipbars(s, c) * mm_tpbar(s) && !s->trkmute[s->clip[c].trk]) {
+                long ofs = (from - cs) * 60L * s->clip[c].rate / ((long)s->tempo * MM_TPB);
+                if (ofs < s->clip[c].frames && au_play_file(s->clip[c].file, ofs) == 1) mp.clipon = 1;
+            }
+        }
+    }
 }
 
 void mm_stop(MSONG *s)
 {
+    if (mp.clipon) { if (au_state() == 1) au_stop(); mp.clipon = 0; }
     act_release(s, 0, 1);
     if (mp.playing) { midi_alloff(); fm_alloff(); }
     mp.playing = 0;

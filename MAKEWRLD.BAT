@@ -2,6 +2,8 @@
 echo Building WRLDi486 with Turbo C 2.01 ...
 D:
 cd \BUILD\DOSMAKE
+D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\AUDIO.C
+if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\CALENDAR.C
 if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\CHARMAP.C
@@ -30,6 +32,8 @@ D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\MAIN.C
 if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\MENU.C
 if errorlevel 1 goto fail
+D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\MPLAYER.C
+if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\MUSDLG.C
 if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\MUSIC.C
@@ -46,6 +50,8 @@ D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\PROGMAN.C
 if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\REVERSI.C
 if errorlevel 1 goto fail
+D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\SNDREC.C
+if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\SOL.C
 if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\SOL2.C
@@ -55,8 +61,6 @@ if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\SYSINFO.C
 if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\UTIL.C
-if errorlevel 1 goto fail
-D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\WAVE.C
 if errorlevel 1 goto fail
 D:\TC\TCC -c -ml -1 -O -Z -d -w-pia -ID:\TC\INCLUDE;D:\SRC D:\SRC\WINFILE.C
 if errorlevel 1 goto fail

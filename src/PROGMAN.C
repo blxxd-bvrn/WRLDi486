@@ -165,6 +165,8 @@ static void defaults(void)
         add_item(g, "Clock", "CLOCK.EXE", "CLOCK", "", -1);
         add_item(g, "Calendar", "CALENDAR.EXE", "CALENDAR", "", -1);
         add_item(g, "Music Maker", "MUSIC.EXE", "MUSIC", "", -1);
+        add_item(g, "Sound Recorder", "SOUNDREC.EXE", "SOUNDREC", "", -1);
+        add_item(g, "Media Player", "MPLAYER.EXE", "MPLAYER", "", -1);
         r_set(&g->r, 26, 26, 440, 200);
         g->state = WST_MIN;
     }

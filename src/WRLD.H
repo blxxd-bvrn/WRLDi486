@@ -633,11 +633,35 @@ WINDOW *hangman_main(const char *args);
 WINDOW *sysinfo_main(const char *args);
 WINDOW *progman_window(void);
 WINDOW *music_main(const char *args);
+WINDOW *sndrec_main(const char *args);
+WINDOW *mplayer_main(const char *args);
+void mplayer_release(void);
 void snd_done(void);
 int  wav_play(const char *path);   /* 1 = Sound Blaster, 2 = PC speaker, 0 = failed */
 void wav_poll(void);
 void wav_stop(void);
 int  wav_playing(void);
 void startup_sound(void);
+
+/* digital audio (AUDIO.C) */
+typedef struct { unsigned rate; int bits, chans; long dataofs, datalen, frames; } WAVINFO;
+int  wav_info(FILE *f, WAVINFO *w);
+void wav_header(FILE *f, unsigned rate, long datalen);   /* 8-bit mono */
+int  wav_read8(FILE *f, WAVINFO *w, int step, BYTE far *out, BYTE far *tmp, unsigned n, long *left);
+extern int au_sbok;
+extern unsigned au_dspver;
+int  au_detect(void);
+int  au_play_file(const char *path, long startsample);   /* 1 SB, 2 PC speaker, 0 failed */
+int  au_record_file(const char *path, unsigned rate);   /* Sound Blaster only */
+void au_stop(void);
+void au_poll(void);
+int  au_state(void);                /* 0 idle, 1 playing, 2 recording */
+int  au_pwm(void);
+long au_pos(void);
+long au_len(void);
+unsigned au_rate(void);
+int  au_level(void);
+int  snd_active(void);
+void snd_shutdown(void);
 
 #endif

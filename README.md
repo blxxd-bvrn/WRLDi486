@@ -48,6 +48,9 @@ On a real 486 with MS-DOS 5+, a mouse driver and VGA: copy the contents of
 * **Classic WRLD Music Maker**: pattern sequencer, piano-roll MIDI editor, song editor, General MIDI
   sounds (MPU-401), custom FM sounds with a sound designer (AdLib/Sound Blaster OPL2/OPL3), PC speaker
   fallback, MIDI file import/export and five sample songs in DISK\WRLD\MUSIC (see MUSIC.TXT).
+* **Sound Recorder** (record/play/edit WAV with Insert, Mix, Delete, Volume, Speed, Echo, Reverse) and
+  **Media Player** (WAV, MIDI and Music Maker songs). Digital audio streams to and from disk with
+  double-buffered Sound Blaster DMA (DSP 1.x-4.x); Music Maker records vocal clips in sync with the song.
 * **Games**: Solitaire, Minesweeper, Reversi, Hangman, and WRLDenstein 3D, a
   full-screen 256-colour raycaster in the style of Wolfenstein 3D (`SRC\WOLF`).
 * **DOS programs** run full screen (MS-DOS Prompt, Turbo C 2.01 on D:, WRLDenstein 3D, anything you

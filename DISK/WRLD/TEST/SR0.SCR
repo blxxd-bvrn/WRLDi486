@@ -1,0 +1,5 @@
+run SOUNDREC
+wait 500
+shot SR0
+log sr
+quit

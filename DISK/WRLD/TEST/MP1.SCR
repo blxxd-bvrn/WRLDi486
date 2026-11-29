@@ -1,0 +1,11 @@
+run MPLAYER C:\WRLD\SOUNDS\STARTUP.WAV
+wait 1500
+shot MP1
+run MPLAYER C:\WRLD\MUSIC\WRLDTHEM.MID
+wait 2500
+shot MP2
+key space
+wait 300
+shot MP3
+log done
+quit

@@ -145,7 +145,7 @@ exit
     $stub = Join-Path $root "BUILD\STUB\STUB.EXE"
     if (($sel -contains "stub") -and (Test-Path $stub)) {
         $bytes = [IO.File]::ReadAllBytes($stub)
-        foreach ($a in "PROGMAN","WINFILE","CONTROL","NOTEPAD","PBRUSH","CHARMAP","CLOCK","CALENDAR","SOL","WINMINE","REVERSI","HANGMAN","WRLDINFO","TASKMAN","MUSIC") {
+        foreach ($a in "PROGMAN","WINFILE","CONTROL","NOTEPAD","PBRUSH","CHARMAP","CLOCK","CALENDAR","SOL","WINMINE","REVERSI","HANGMAN","WRLDINFO","TASKMAN","MUSIC","SOUNDREC","MPLAYER") {
             $tag = [Text.Encoding]::ASCII.GetBytes("WRLDAPP:$a`r`n")
             [IO.File]::WriteAllBytes((Join-Path $root "DISK\WRLD\$a.EXE"), $bytes + $tag)
         }

@@ -83,6 +83,7 @@ FILES
 -----
   *.WMM   Music Maker songs (C:\WRLD\MUSIC)
   *.WSN   custom FM sounds
+  *.WAV   vocal clips (8-bit mono, 11 kHz)
   *.MID   Standard MIDI files: File > Export MIDI File writes your song
           for any MIDI program; File > Import MIDI File reads one into
           patterns of four bars.

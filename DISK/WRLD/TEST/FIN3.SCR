@@ -1,0 +1,6 @@
+wait 500
+dclick 81 360
+wait 800
+shot FINAL3
+log ok
+quit

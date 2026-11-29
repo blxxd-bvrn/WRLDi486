@@ -11,6 +11,7 @@
 #define MM_BARS   128               /* song length in bars */
 #define MM_BLK    256               /* song blocks */
 #define MM_MAXN   2000              /* notes per pattern */
+#define MM_CLIPS  16                /* audio (vocal) clips */
 
 #define MT_GM     0                 /* General MIDI instrument */
 #define MT_DRUM   1                 /* General MIDI drum kit */
@@ -21,6 +22,7 @@ typedef struct { char name[16]; int len; MNOTE far *n; int nn, cap; } MPAT;
 typedef struct { char name[16]; BYTE r[11]; BYTE fixed, fixkey; } MSOUND;
 typedef struct { char name[16]; BYTE type, prog, snd, vol, pan, key, mute, solo; } MCHAN;
 typedef struct { BYTE trk, pat; WORD bar; } MBLOCK;
+typedef struct { char file[80]; BYTE trk; WORD bar; long frames; unsigned rate; } MCLIP;
 
 typedef struct {
     char name[32];
@@ -33,6 +35,8 @@ typedef struct {
     MPAT pat[MM_PAT];
     int nblk;
     MBLOCK blk[MM_BLK];
+    int nclip;
+    MCLIP clip[MM_CLIPS];
     char trkname[MM_TRK][12];
     BYTE trkmute[MM_TRK];
     int dirty;
@@ -40,7 +44,7 @@ typedef struct {
 } MSONG;
 
 typedef struct {
-    int playing, mode, rec, loop, metro;
+    int playing, mode, rec, loop, metro, clipon, vocal;
     long tick, tick0, t0, end, start;
     int pat;
 } MPLAY;
@@ -83,6 +87,11 @@ int   mm_tpbar(MSONG *s);
 long  mm_songend(MSONG *s);
 int   mm_blockat(MSONG *s, int trk, int bar);
 int   mm_addsound(MSONG *s, int preset);
+int   mm_clipbars(MSONG *s, int ci);
+int   mm_clipat(MSONG *s, int trk, int bar);
+void  mm_clip_refresh(MSONG *s, int ci);
+int   mm_addclip(MSONG *s, const char *file, int trk, int bar);
+void  mm_delclip(MSONG *s, int ci);
 int   mm_npresets(void);
 const char *mm_preset_name(int i);
 void  mm_preset(int i, MSOUND *d);

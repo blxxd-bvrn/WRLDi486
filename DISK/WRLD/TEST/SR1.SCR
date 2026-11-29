@@ -1,0 +1,25 @@
+run SOUNDREC
+wait 500
+click 304 166
+wait 1200
+shot SR1
+wait 1300
+click 246 166
+wait 800
+shot SR2
+click 188 166
+wait 700
+shot SR3
+wait 2600
+key alt+c
+key r
+wait 800
+key alt+f
+key a
+wait 600
+type TONE.WAV
+key enter
+wait 800
+shot SR4
+log done
+quit

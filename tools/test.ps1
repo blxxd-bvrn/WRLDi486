@@ -27,6 +27,7 @@ cycles=max
 [sblaster]
 sbtype=sb16
 oplmode=opl3
+recording source=1khz tone
 [midi]
 mpu401=intelligent
 mididevice=none

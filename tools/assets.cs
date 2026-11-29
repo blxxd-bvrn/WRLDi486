@@ -606,6 +606,39 @@ public static class Icons
         return i;
     }
 
+    public static Img SoundRec()
+    {
+        Img i = N();
+        // desk microphone
+        i.Ell(10, 1, 12, 16, S, K);
+        for (int k = 0; k < 5; k++) i.HL(12, 4 + k * 2, 8, D);
+        i.Px(13, 3, W); i.Px(13, 4, W);
+        i.Line(7, 9, 7, 13, K); i.Line(24, 9, 24, 13, K);
+        i.Line(7, 13, 11, 18, K); i.Line(24, 13, 20, 18, K); i.HL(11, 18, 10, K);
+        i.Box(15, 18, 2, 7, D, K);
+        i.Box(8, 25, 16, 4, S, K); i.HL(9, 26, 14, W);
+        // red record dot
+        i.Ell(23, 21, 8, 8, r, K); i.Px(25, 23, W);
+        return i;
+    }
+
+    public static Img MPlayer()
+    {
+        Img i = N();
+        // film reel
+        i.Ell(1, 1, 22, 22, S, K);
+        i.Ell(9, 9, 6, 6, K, K);
+        foreach (int[] p in new int[][] { new int[] { 6, 4 }, new int[] { 14, 4 }, new int[] { 3, 10 }, new int[] { 17, 10 }, new int[] { 6, 16 }, new int[] { 14, 16 } })
+            i.Ell(p[0], p[1], 5, 5, W, K);
+        // film strip
+        i.Fill(12, 22, 19, 7, K);
+        for (int k = 0; k < 5; k++) { i.Fill(13 + k * 4, 23, 2, 1, W); i.Fill(13 + k * 4, 27, 2, 1, W); }
+        // play button
+        i.Ell(19, 10, 13, 13, G, K);
+        i.Poly(W, 23, 13, 29, 16, 23, 20);
+        return i;
+    }
+
     public static Img Clipbrd()
     {
         Img i = N();
@@ -943,7 +976,7 @@ public static class Gen
             {"TASKMAN", Icons.Taskman}, {"QUESTION", Icons.Question}, {"EXCLAM", Icons.Exclam}, {"INFO", Icons.Info},
             {"STOP", Icons.Stop}, {"CPCOLOR", Icons.CpColor}, {"CPFONTS", Icons.CpFonts}, {"CPMOUSE", Icons.CpMouse},
             {"CPDESK", Icons.CpDesk}, {"CPKEYB", Icons.CpKeyb}, {"CPDATE", Icons.CpDate}, {"CPSOUND", Icons.CpSound},
-            {"CPPORTS", Icons.CpPorts}, {"SETUP", Icons.Setup}, {"CLIPBRD", Icons.Clipbrd}, {"MUSIC", Icons.Music}
+            {"CPPORTS", Icons.CpPorts}, {"SETUP", Icons.Setup}, {"CLIPBRD", Icons.Clipbrd}, {"MUSIC", Icons.Music}, {"SOUNDREC", Icons.SoundRec}, {"MPLAYER", Icons.MPlayer}
         };
         foreach (var kv in icons) kv.Value().Save(Path.Combine(ic, kv.Key + ".BMP"), true);
         Small.Folder(false).Save(Path.Combine(sy, "FOLDER.BMP"), true);

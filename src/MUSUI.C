@@ -36,11 +36,12 @@
 #define D_TB 6
 #define D_KEYB 7
 #define D_ERASE 8
+#define D_CLIP 9
 
 typedef struct {
     MSONG *s;
     int view, cur_ch, snap, zoom, ghost, oct, bw;
-    int pr_top, pr_hoff, ps_top, ps_hoff, sg_hoff, sg_sel;
+    int pr_top, pr_hoff, ps_top, ps_hoff, sg_hoff, sg_sel, sg_clip, vtrk;
     long songpos;
     int drag, dn, dgrab, dkey, dval, dtrk;
     int tbp, tbin, lastlen, lastvel, prevkey;
@@ -48,6 +49,9 @@ typedef struct {
     int upat, unn;
     MNOTE far *un;
     int hint;
+    int vrec, vbar;
+    char vfile[80];
+    long vlast;
 } MM;
 
 static WINDOW *mmw;
@@ -101,6 +105,7 @@ static int patcol[6] = {C_CYAN, C_LIME, C_YELLOW, C_MAGENTA, C_RED, C_SILVER};
 #define CM_LOOP 606
 #define CM_METRO 607
 #define CM_HOME 608
+#define CM_VOCAL 609
 #define CM_DAUTO 701
 #define CM_DFM 702
 #define CM_DSPK 703
@@ -144,7 +149,8 @@ static MENUITEM m_play[] = {
     {"&Play / Stop\tSpace", CM_PLAY, 0, NULL}, {"&Stop", CM_STOP, 0, NULL}, {"&Record\tCtrl+R", CM_REC, 0, NULL},
     {"-", 0, 0, NULL}, {"P&attern Mode", CM_MPAT, MF_RADIO, NULL}, {"So&ng Mode", CM_MSONG, MF_RADIO, NULL},
     {"-", 0, 0, NULL}, {"&Loop Song", CM_LOOP, 0, NULL}, {"&Metronome", CM_METRO, 0, NULL}, {"-", 0, 0, NULL},
-    {"Re&wind\tHome", CM_HOME, 0, NULL}, {NULL, 0, 0, NULL}
+    {"Re&wind\tHome", CM_HOME, 0, NULL}, {"-", 0, 0, NULL},
+    {"Record &Vocal...\tF9", CM_VOCAL, 0, NULL}, {NULL, 0, 0, NULL}
 };
 static MENUITEM m_dev[] = {
     {"&MIDI + FM (Automatic)", CM_DAUTO, MF_RADIO, NULL}, {"&FM Synthesizer Only", CM_DFM, MF_RADIO, NULL},
@@ -433,6 +439,31 @@ static void song_paint(WINDOW *w, MM *m)
             g_restore(&g2);
         }
     }
+    for (i = 0; i < s->nclip; i++) {
+        MCLIP *c = &s->clip[i];
+        int cb = mm_clipbars(s, i), k, cw;
+        x = gx + ((int)c->bar - m->sg_hoff) * m->bw;
+        y = v.t + SG_RH + c->trk * SG_TH + 2;
+        cw = cb * m->bw - 1;
+        if (x > v.r || x + cw < gx) continue;
+        g_fill(x + 1, y, cw, SG_TH - 5, c->frames ? (s->trkmute[c->trk] ? C_GRAY : C_GREEN) : C_MAROON);
+        g_rect(x + 1, y, cw, SG_TH - 5, C_BLACK);
+        for (k = 4; k < cw - 2; k += 3) {
+            int a = 2 + ((k * 7 + i * 13) % 9);
+            g_vline(x + 1 + k, y + (SG_TH - 5) / 2 - a / 2, a, C_LIME);
+        }
+        if (i == m->sg_clip) g_rect(x + 2, y + 1, cw - 2, SG_TH - 7, C_WHITE);
+        {
+            GSTATE g2;
+            g_save(&g2);
+            g_cliprel(x + 2, y, cw - 3, SG_TH - 5);
+            g_fill(x + 3, y + 3, 6, 9, C_BLACK);
+            g_fill(x + 4, y + 4, 4, 5, C_SILVER);
+            sprintf(lbl, "%s", c->frames ? path_file(c->file) : "(missing)");
+            g_text(x + 12, y + 5, lbl, FNT_SANS, C_WHITE);
+            g_restore(&g2);
+        }
+    }
     {
         long end = mm_songend(s), pos = (mp.playing && mp.mode == 1) ? mp.tick : m->songpos;
         x = gx + (int)((end * m->bw) / tpb) - m->sg_hoff * m->bw;
@@ -468,6 +499,25 @@ static int block_fits(MSONG *s, int skip, int trk, int bar, int pat)
         b0 = s->blk[i].bar; b1 = b0 + mm_patbars(s, s->blk[i].pat);
         if (bar < b1 && bar + pb > b0) return 0;
     }
+    for (i = 0; i < s->nclip; i++) {
+        int b0 = s->clip[i].bar, b1 = b0 + mm_clipbars(s, i);
+        if (s->clip[i].trk == trk && bar < b1 && bar + pb > b0) return 0;
+    }
+    return 1;
+}
+
+static int clip_fits(MSONG *s, int skip, int trk, int bar)
+{
+    int i, cb = mm_clipbars(s, skip);
+    if (bar < 0 || bar + cb > MM_BARS) return 0;
+    for (i = 0; i < s->nblk; i++) {
+        int b0 = s->blk[i].bar, b1 = b0 + mm_patbars(s, s->blk[i].pat);
+        if (s->blk[i].trk == trk && bar < b1 && bar + cb > b0) return 0;
+    }
+    for (i = 0; i < s->nclip; i++) {
+        int b0 = s->clip[i].bar, b1 = b0 + mm_clipbars(s, i);
+        if (i != skip && s->clip[i].trk == trk && bar < b1 && bar + cb > b0) return 0;
+    }
     return 1;
 }
 
@@ -497,6 +547,22 @@ static void song_mouse(WINDOW *w, MM *m, int msg, int x, int y)
             return;
         }
         if (!song_hit(w, m, x, y, &trk, &bar)) return;
+        bi = mm_clipat(s, trk, bar);
+        if (bi >= 0) {
+            m->sg_clip = bi;
+            m->sg_sel = -1;
+            if (msg == WM_LBUTTONDBLCLK) {
+                char cmd[96];
+                sprintf(cmd, "SOUNDREC %s", s->clip[bi].file);
+                app_run(cmd, NULL);
+                return;
+            }
+            m->drag = D_CLIP;
+            m->dgrab = bar - s->clip[bi].bar;
+            wm_invalidate(w);
+            return;
+        }
+        m->sg_clip = -1;
         bi = mm_blockat(s, trk, bar);
         if (bi >= 0) {
             m->sg_sel = bi;
@@ -522,6 +588,13 @@ static void song_mouse(WINDOW *w, MM *m, int msg, int x, int y)
     }
     if (msg == WM_RBUTTONDOWN || (msg == WM_MOUSEMOVE && m->drag == D_ERASE)) {
         if (msg == WM_RBUTTONDOWN) m->drag = D_ERASE;
+        if (song_hit(w, m, x, y, &trk, &bar) && (bi = mm_clipat(s, trk, bar)) >= 0) {
+            if (mp.clipon) mm_stop(s);
+            mm_delclip(s, bi);
+            m->sg_clip = -1;
+            wm_invalidate(w);
+            return;
+        }
         if (song_hit(w, m, x, y, &trk, &bar) && (bi = mm_blockat(s, trk, bar)) >= 0) {
             s->blk[bi] = s->blk[--s->nblk];
             m->sg_sel = -1;
@@ -541,6 +614,21 @@ static void song_mouse(WINDOW *w, MM *m, int msg, int x, int y)
         if ((bar != s->blk[m->sg_sel].bar || trk != s->blk[m->sg_sel].trk) && block_fits(s, m->sg_sel, trk, bar, s->blk[m->sg_sel].pat)) {
             s->blk[m->sg_sel].bar = bar;
             s->blk[m->sg_sel].trk = trk;
+            s->dirty = 1;
+            wm_invalidate(w);
+        }
+    }
+    if (msg == WM_MOUSEMOVE && m->drag == D_CLIP && m->sg_clip >= 0 && m->sg_clip < s->nclip) {
+        MCLIP *c = &s->clip[m->sg_clip];
+        if (x < SG_HW) x = SG_HW;
+        trk = (y - v.t - SG_RH) / SG_TH;
+        if (y < v.t + SG_RH) trk = 0;
+        if (trk >= MM_TRK) trk = MM_TRK - 1;
+        if (trk < 0) trk = 0;
+        bar = m->sg_hoff + (x - SG_HW) / m->bw - m->dgrab;
+        if (bar < 0) bar = 0;
+        if ((bar != (int)c->bar || trk != c->trk) && clip_fits(s, m->sg_clip, trk, bar)) {
+            c->bar = bar; c->trk = trk;
             s->dirty = 1;
             wm_invalidate(w);
         }
@@ -989,9 +1077,101 @@ static void piano_mouse(WINDOW *w, MM *m, int msg, int x, int y)
     }
 }
 
-/* ------------------------------------------------------------ transport */
-static void do_play(WINDOW *w, MM *m)
+/* ------------------------------------------------------------ vocal recording */
+static void vocal_finish(WINDOW *w, MM *m)
 {
+    MSONG *s = m->s;
+    int ci;
+    if (!m->vrec) return;
+    m->vrec = 0;
+    au_stop();
+    mm_stop(s);
+    mp.vocal = 0;
+    ci = mm_addclip(s, m->vfile, m->vtrk, m->vbar);
+    if (ci >= 0 && s->clip[ci].frames < 1000) { mm_delclip(s, ci); unlink(m->vfile); ci = -1; }
+    if (ci >= 0) { m->sg_clip = ci; m->sg_sel = -1; }
+    wm_invalidate(w);
+}
+
+typedef struct { MSONG *s; int trk, bar; } VDLG;
+
+static long vdlg_proc(WINDOW *w, int msg, int a, long b)
+{
+    VDLG *v = (VDLG *)w->data;
+    if (msg == WM_COMMAND && a == IDOK && b == CN_CLICKED) {
+        int bar = atoi(ctl_gettext(w, 11));
+        if (bar < 1 || bar > MM_BARS) { msgbox(w, "Please enter a bar number between 1 and 128.", "Record Vocal", MB_OK | MB_ICONEXCLAM); return 1; }
+        v->trk = ctl_getvalue(w, 10);
+        v->bar = bar - 1;
+        dlg_end(w, IDOK);
+        return 1;
+    }
+    return dlg_defproc(w, msg, a, b);
+}
+
+static void vocal_start(WINDOW *w, MM *m)
+{
+    MSONG *s = m->s;
+    VDLG v;
+    WINDOW *d;
+    char b[16], dir[80], base[8];
+    int i, k, r;
+    if (m->vrec) { vocal_finish(w, m); return; }
+    if (!au_detect()) { msgbox(w, "Vocal recording needs a Sound Blaster compatible sound card with a microphone.", "Record Vocal", MB_OK | MB_ICONEXCLAM); return; }
+    if (s->nclip >= MM_CLIPS) { msgbox(w, "This song already has the maximum number of vocal clips (16).", "Record Vocal", MB_OK | MB_ICONEXCLAM); return; }
+    v.s = s;
+    v.trk = MM_TRK - 1;
+    for (i = MM_TRK - 1; i >= 0; i--) {
+        int used = 0;
+        for (k = 0; k < s->nblk; k++) if (s->blk[k].trk == i) used = 1;
+        if (!used) { v.trk = i; break; }
+    }
+    v.bar = (int)(m->songpos / mm_tpbar(s));
+    d = dlg_create(w, "Record Vocal", 392, 150, vdlg_proc, &v);
+    if (!d) return;
+    ctl_add(d, CT_LABEL, 0, 12, 14, 90, 18, "&Track:", 0);
+    ctl_add(d, CT_COMBO, 10, 96, 10, 130, 24, "", 0);
+    for (i = 0; i < MM_TRK; i++) list_add(d, 10, s->trkname[i], NULL, i);
+    ctl_setvalue(d, 10, v.trk);
+    ctl_add(d, CT_LABEL, 0, 12, 46, 90, 18, "Start at &bar:", 0);
+    sprintf(b, "%d", v.bar + 1);
+    ctl_add(d, CT_EDIT, 11, 96, 42, 50, 24, b, 0);
+    ctl_add(d, CT_LABEL, 0, 12, 78, 370, 64, "The song plays from this bar while you sing\ninto the microphone. Press SPACE or Stop\nto finish; the take becomes a clip on the track.", 0);
+    ctl_add(d, CT_BUTTON, IDOK, 304, 10, 76, 26, "&Record", CF_DEFAULT);
+    ctl_add(d, CT_BUTTON, IDCANCEL, 304, 42, 76, 26, "Cancel", 0);
+    ctl_focus(d, ctl_find(d, 11));
+    if (dlg_run(d) != IDOK || !wm_isvalid(w)) return;
+    if (s->path[0]) { str_ncpy(dir, s->path, 80); *(char *)path_file(dir) = 0; }
+    else path_join(dir, g_home, "MUSIC\\");
+    k = 0;
+    if (s->path[0]) for (i = 0; path_file(s->path)[i] && path_file(s->path)[i] != '.' && k < 5; i++) base[k++] = path_file(s->path)[i];
+    if (!k) { strcpy(base, "VOCAL"); k = 5; }
+    base[k] = 0;
+    for (i = 1; i < 100; i++) {
+        FILE *t;
+        sprintf(b, "%sV%02d.WAV", base, i);
+        path_join(m->vfile, dir, b);
+        t = fopen(m->vfile, "rb");
+        if (!t) break;
+        fclose(t);
+    }
+    str_upper(m->vfile);
+    m->vtrk = v.trk;
+    m->vbar = v.bar;
+    mm_stop(s);
+    if (!au_record_file(m->vfile, 11025u)) { msgbox(w, "Cannot start recording. The disk may be full.", "Record Vocal", MB_OK | MB_ICONEXCLAM); return; }
+    mp.vocal = 1;
+    m->vrec = 1;
+    m->songpos = (long)v.bar * mm_tpbar(s);
+    r = mm_songend(s) > 0;
+    mm_play(s, r ? 1 : 0, r ? m->songpos : 0);
+    if (m->view != V_SONG) set_view(w, m, V_SONG);
+    wm_invalidate(w);
+}
+
+/* ------------------------------------------------------------ transport */static void do_play(WINDOW *w, MM *m)
+{
+    if (m->vrec) { vocal_finish(w, m); return; }
     if (mp.playing) mm_stop(m->s);
     else mm_play(m->s, mp.mode, mp.mode ? m->songpos : 0);
     wm_invalidate(w);
@@ -1012,6 +1192,15 @@ static void status_paint(WINDOW *w, MM *m)
             c->name, inst, mp.pat + 1, curpat(m)->name,
             mm_device == 2 ? "PC Speaker" : (mpu_ok && mm_device == 0) ? "MIDI" : opl_ok ? "FM" : "PC Speaker",
             (mm_device == 0 && mpu_ok && opl_ok) ? "+FM" : "", mp.rec ? "  REC" : "", m->oct);
+    if (m->vrec) {
+        int lv = au_level(), mw = 120, lw = (int)((long)lv * mw / 128);
+        sprintf(b, "Recording vocal on %s - sing now, press SPACE to stop", m->s->trkname[m->vtrk]);
+        g_ellipse(4, y + 4, 10, 10, C_RED, 1);
+        g_text(18, y + 2, b, FNT_SANS, C_MAROON);
+        g_fill(cw - mw - 8, y + 4, mw, 10, C_BLACK);
+        if (lw > 0) g_fill(cw - mw - 8, y + 4, lw, 10, lw > mw * 3 / 4 ? C_RED : lw > mw / 2 ? C_YELLOW : C_LIME);
+        return;
+    }
     {
         GSTATE gs;
         g_save(&gs);
@@ -1041,6 +1230,7 @@ static void after_load(WINDOW *w, MM *m)
     mp.pat = 0;
     m->cur_ch = 0;
     m->sg_sel = -1;
+    m->sg_clip = -1;
     m->songpos = 0;
     m->upat = -1;
     m->ps_top = m->ps_hoff = m->pr_hoff = m->sg_hoff = 0;
@@ -1132,7 +1322,18 @@ static long mm_proc(WINDOW *w, int msg, int a, long b)
     case WM_SIZE:
         if (a > 0) { set_scrollbars(w, m); wm_invalidate(w); }
         return 0;
+    case WM_ACTIVATE:
+        if (a && !m->vrec && !mp.clipon) {
+            int c;
+            for (c = 0; c < s->nclip; c++) mm_clip_refresh(s, c);
+            wm_invalidate(w);
+        }
+        return 0;
     case WM_IDLE:
+        if (m->vrec) {
+            if (!mp.playing || au_state() != 2) vocal_finish(w, m);
+            else if (tick_ms() - m->vlast > 150) { m->vlast = tick_ms(); wm_invalrect(w, 0, wm_ch(w) - ST_H, wm_cw(w), ST_H); }
+        }
         if (mm_update(s)) {
             int tb_dirty = 1;
             view_rect(w, &v);
@@ -1190,7 +1391,7 @@ static long mm_proc(WINDOW *w, int msg, int a, long b)
             if (!in) return 1;
             switch (id) {
             case TB_PLAY: do_play(w, m); break;
-            case TB_STOP: mm_stop(s); wm_invalidate(w); break;
+            case TB_STOP: if (m->vrec) vocal_finish(w, m); else mm_stop(s); wm_invalidate(w); break;
             case TB_REC: mp.rec = !mp.rec; wm_invalidate(w); break;
             case TB_MODE: mm_stop(s); mp.mode = !mp.mode; wm_invalidate(w); break;
             case TB_TMINUS: case TB_TPLUS:
@@ -1215,6 +1416,7 @@ static long mm_proc(WINDOW *w, int msg, int a, long b)
         m->drag = D_NONE;
         return 1;
     case WM_COMMAND:
+        if (m->vrec && a != CM_STOP && a != CM_VOCAL && a != CM_PLAY && a != ID_VS && a != ID_HS) vocal_finish(w, m);
         if (a == ID_VS || a == ID_HS) {
             CONTROL *c = ctl_find(w, a);
             if (!c) return 1;
@@ -1417,7 +1619,8 @@ static long mm_proc(WINDOW *w, int msg, int a, long b)
         case CM_SNAP8: m->snap = 8; return 1;
         case CM_SNAP16: m->snap = 16; return 1;
         case CM_PLAY: do_play(w, m); return 1;
-        case CM_STOP: mm_stop(s); wm_invalidate(w); return 1;
+        case CM_STOP: if (m->vrec) vocal_finish(w, m); else mm_stop(s); wm_invalidate(w); return 1;
+        case CM_VOCAL: vocal_start(w, m); return 1;
         case CM_REC: mp.rec = !mp.rec; wm_invalidate(w); return 1;
         case CM_MPAT: case CM_MSONG: mm_stop(s); mp.mode = (a == CM_MSONG); wm_invalidate(w); return 1;
         case CM_LOOP: mp.loop = !mp.loop; return 1;
@@ -1477,6 +1680,7 @@ static long mm_proc(WINDOW *w, int msg, int a, long b)
         if (a == K_F6) { set_view(w, m, V_PAT); return 1; }
         if (a == K_F7) { set_view(w, m, V_PIANO); return 1; }
         if (a == K_F8) { mm_proc(w, WM_COMMAND, CM_SOUNDS, 0); return 1; }
+        if (a == K_F9) { vocal_start(w, m); return 1; }
         if (a == K_PGUP) { mm_proc(w, WM_COMMAND, CM_PPREV, 0); return 1; }
         if (a == K_PGDN) { mm_proc(w, WM_COMMAND, CM_PNEXT, 0); return 1; }
         if (a == K_HOME) { mm_proc(w, WM_COMMAND, CM_HOME, 0); return 1; }
@@ -1496,6 +1700,13 @@ static long mm_proc(WINDOW *w, int msg, int a, long b)
             MPAT *p = curpat(m);
             undo_save(m);
             for (i = 0; i < p->nn; ) { if (p->n[i].ch == m->cur_ch && p->n[i].sel) mm_delnote(p, i); else i++; }
+            wm_invalidate(w);
+            return 1;
+        }
+        if (a == K_DEL && m->view == V_SONG && m->sg_clip >= 0 && m->sg_clip < s->nclip) {
+            if (mp.clipon) mm_stop(s);
+            mm_delclip(s, m->sg_clip);
+            m->sg_clip = -1;
             wm_invalidate(w);
             return 1;
         }
@@ -1523,6 +1734,7 @@ static long mm_proc(WINDOW *w, int msg, int a, long b)
         if (b && s->path[0]) strcpy((char *)(void far *)b, s->path);
         return 1;
     case WM_DESTROY:
+        if (m->vrec) { au_stop(); m->vrec = 0; mp.vocal = 0; }
         mm_stop(s);
         mm_preview_off(s);
         snd_done();
@@ -1548,10 +1760,11 @@ WINDOW *music_main(const char *args)
     m->s = mm_new();
     if (!m->s) { free(m); msgbox(active, "Not enough memory to start Music Maker.", "Music Maker", MB_OK | MB_ICONSTOP); return NULL; }
     mm_loadnames();
+    mplayer_release();
     memset(&mp, 0, sizeof(mp));
     mp.loop = 1;
     m->snap = 4; m->zoom = 4; m->ghost = 1; m->oct = 4; m->bw = 24;
-    m->lastlen = 4; m->lastvel = 100; m->pr_top = 84; m->sg_sel = -1; m->upat = -1; m->prevkey = -1;
+    m->lastlen = 4; m->lastvel = 100; m->pr_top = 84; m->sg_sel = -1; m->sg_clip = -1; m->upat = -1; m->prevkey = -1;
     m->view = ini_getint(cfg, "MusicMaker", "View", V_PAT);
     if (m->view < 0 || m->view > 2) m->view = V_PAT;
     mm_device = ini_getint(cfg, "MusicMaker", "Device", 0);
@@ -1577,3 +1790,5 @@ WINDOW *music_main(const char *args)
     if (args && *args && !m->s->path[0] && m->s->nch) m->s->dirty = 1;
     return w;
 }
+
+int music_open(void) { return mmw != NULL; }

@@ -8,7 +8,8 @@
 #include "music.h"
 
 int mpu_ok, opl_ok;
-static int inited;
+static int inited, refs;
+int snd_active(void) { return inited; }
 static void interrupt (*old8)(void);
 static volatile unsigned long msc;
 static unsigned acc;
@@ -243,8 +244,9 @@ void spk_off(int tag)
 int snd_init(void)
 {
     int r;
+    refs++;
     if (inited) return 1;
-    wav_stop();
+    if (au_pwm()) au_stop();
     mpu_ok = mpu_detect();
     opl_ok = opl_detect();
     if (opl_ok) {
@@ -270,6 +272,8 @@ int snd_init(void)
 void snd_done(void)
 {
     if (!inited) return;
+    if (refs > 1) { refs--; return; }
+    refs = 0;
     midi_alloff();
     fm_alloff();
     nspk = 0;
@@ -281,4 +285,9 @@ void snd_done(void)
     setvect(8, old8);
     enable();
     inited = 0;
+}
+
+void snd_shutdown(void)
+{
+    if (inited) { refs = 1; snd_done(); }
 }

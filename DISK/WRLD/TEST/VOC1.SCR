@@ -1,0 +1,19 @@
+run MUSIC C:\WRLD\MUSIC\WRLDTHEM.WMM
+wait 800
+key f9
+wait 600
+shot VOC1
+key enter
+wait 1500
+shot VOC2
+wait 1500
+key space
+wait 800
+shot VOC3
+key home
+key space
+wait 1500
+log playing with clip
+key space
+wait 300
+quit

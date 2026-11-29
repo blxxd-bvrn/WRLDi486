@@ -43,6 +43,9 @@ PROGRAMS
   Control Panel   Colors, Fonts, Mouse, Desktop (wallpaper, patterns,
                   screen saver), Keyboard, Date/Time, Sound, System
   System Info     Processor, memory, display and DOS information
+  Music Maker     Pattern sequencer, piano roll, song editor, vocals
+  Sound Recorder  Record, play and edit sounds (.WAV) with effects
+  Media Player    Plays sounds, MIDI files and Music Maker songs
 
 GAMES
 -----

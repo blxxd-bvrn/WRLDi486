@@ -903,9 +903,15 @@ void wm_setrect(WINDOW *w, int x, int y, int ww, int hh)
 
 void wm_sizeclient(WINDOW *w, int cw, int ch)
 {
-    RECT c;
+    RECT c, save = w->r;
+    int fw, fh;
+    /* measure the frame on a large rectangle: a tiny window clamps its client to zero */
+    r_set(&w->r, 0, 0, 1000, 1000);
     wm_client(w, &c);
-    wm_setrect(w, w->r.l, w->r.t, (w->r.r - w->r.l) - (c.r - c.l) + cw, (w->r.b - w->r.t) - (c.b - c.t) + ch);
+    fw = 1000 - (c.r - c.l);
+    fh = 1000 - (c.b - c.t);
+    w->r = save;
+    wm_setrect(w, w->r.l, w->r.t, cw + fw, ch + fh);
 }
 
 void wm_minimize(WINDOW *w)
@@ -1239,6 +1245,7 @@ static void background(void)
     WINDOW *list[96];
     int n = 0, i;
     long now = tick_ms();
+    au_poll();
     collect(desk, list, &n, 96);
     for (i = 0; i < n; i++) {
         WINDOW *w = list[i];
