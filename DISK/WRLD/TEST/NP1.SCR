@@ -1,0 +1,21 @@
+run NOTEPAD C:\WRLD\README.TXT
+wait 500
+key ctrl+end
+type Hello from WRLDi486!
+key enter
+type The quick brown fox.
+key shift+home
+wait 300
+shot NP1
+click 140 68
+wait 300
+shot NP2
+key esc
+key esc
+key altf4
+wait 500
+shot NP3
+key n
+wait 300
+shot NP4
+quit

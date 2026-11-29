@@ -1,0 +1,14 @@
+run CONTROL
+wait 400
+dclick 154 150
+wait 600
+shot CP2
+key alt+p
+wait 400
+shot CP4
+key esc
+wait 200
+run WRLDINFO
+wait 400
+shot CP3
+quit

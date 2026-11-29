@@ -1,0 +1,43 @@
+run WINMINE 7
+wait 800
+click 165 226
+rclick 101 162
+rclick 117 162
+rclick 117 162
+click 181 162
+wait 300
+shot MINE4A
+# menu
+click 105 88
+wait 300
+shot MINE4B
+# Color off
+click 120 236
+wait 300
+shot MINE4C
+click 105 88
+click 120 236
+# Expert
+click 105 88
+click 120 172
+wait 500
+shot MINE4D
+# Custom dialog
+click 105 88
+click 120 190
+wait 500
+shot MINE4E
+key esc
+wait 300
+# Beginner back
+click 105 88
+click 120 136
+wait 300
+click 105 88
+click 120 262
+wait 400
+shot MINE4F
+key enter
+wait 300
+quit
+

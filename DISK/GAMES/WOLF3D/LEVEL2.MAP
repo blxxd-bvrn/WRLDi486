@@ -1,0 +1,38 @@
+; WRLDenstein 3D - generated floor
+NAME Barracks
+PAR 150
+MAP
+     GGGGHGGGGGHGGGG
+     Gf...........fG
+     G.g....c....3.G
+     G...t.....t...G
+     G..........s..G
+     G....e........G
+     AAAAAAA+AAAAAAA             JJJJJKJJJJJ
+     A.n.........n.A             Jb.......aJ
+     B......g......C             J.......2aJ
+     A..i.......i..A             J....p....J
+ MMMMM.............AAAAAAAAAAAAAAA.........J
+ MX..Q......l......+...l.....lg..+.........K
+ M...M.............AAAAAAAYAAAAAAA....c....J
+AMMMMM..i...h...i..A Ob.......bO J.........J
+A^..kA...........a.B O.........O J.g.......J
+A.&..*.............A O..a.l..v.O Jb.......mJ
+Aq...AAAAAAA+AAAAAAA O.........O JJJJJZJJJJJ
+AAAAAD.............D O....s....O G.........I
+     D....w.......aD O.3.......O G.x..g..q.G
+     D.............E Ob.......zO G.........GMMMM
+     D...g.........D OOOOOOOOOOO I....c....Q...N
+     D......l......D             G..1......GMMMM
+     D.........g...D             G.o.....x.G
+     D.............F             G.........G
+     D......1....k.D             GGGGG*GGGGG
+     Dy............D               Jo...aJ
+     DDEDFDEDDDEDFDD               J.....J
+                                   J..R.aJ
+                                   JJJJJJJ
+
+
+
+
+

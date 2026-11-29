@@ -1,0 +1,34 @@
+wait 500
+run CHARMAP
+wait 800
+move 152 126
+down
+wait 300
+shot CM1
+move 167 126
+wait 300
+up
+dclick 152 126
+dclick 167 126
+key right
+key right
+key enter
+click 558 87
+wait 300
+shot CM2
+click 558 122
+click 140 54
+wait 300
+shot CM3
+click 120 162
+wait 400
+move 300 166
+down
+wait 300
+shot CM4
+up
+key tab
+key tab
+wait 200
+shot CM5
+quit

@@ -1,0 +1,10 @@
+wait 500
+run SOL
+wait 800
+shot SOL1A
+click 50 100
+wait 300
+click 50 100
+wait 300
+shot SOL1B
+quit

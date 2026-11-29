@@ -1,0 +1,36 @@
+run MUSIC
+wait 600
+click 163 100
+click 219 100
+click 275 100
+click 331 100
+click 219 120
+click 331 120
+click 163 140
+click 191 140
+click 247 140
+click 303 140
+click 163 160
+click 205 160
+wait 200
+key space
+wait 1200
+shot MUSP
+key space
+click 80 160
+key f7
+wait 300
+drag 120 200 170 200
+drag 180 220 240 220
+wait 300
+shot MUSR
+key f8
+wait 500
+shot MUSS
+key esc
+wait 300
+dclick 80 160
+wait 500
+shot MUSC
+key esc
+quit

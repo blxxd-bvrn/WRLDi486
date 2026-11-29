@@ -1,0 +1,14 @@
+wait 300
+run SOL SEED=7
+wait 600
+dclick 390 230
+wait 300
+click 40 41
+wait 300
+click 60 89
+wait 400
+shot SOL6A
+dclick 300 21
+wait 800
+shot SOL6B
+quit

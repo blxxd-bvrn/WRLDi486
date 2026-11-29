@@ -1,0 +1,9 @@
+run PBRUSH
+wait 500
+drag 200 150 320 250
+wait 300
+shot PC1
+run CHARMAP
+wait 500
+shot PC2
+quit

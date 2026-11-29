@@ -1,0 +1,46 @@
+wait 500
+run PBRUSH
+wait 800
+click 134 409
+click 59 94
+click 100 80
+type Abc
+click 169 47
+click 190 149
+wait 500
+type tt
+wait 300
+shot PD1
+key enter
+wait 300
+type  Triplex
+key enter
+type 2nd line
+wait 300
+shot PD2
+click 169 47
+click 180 86
+click 200 300
+type bold
+click 59 182
+wait 300
+shot PD3
+# curve with bends
+click 59 160
+click 35 160
+drag 120 200 300 200
+drag 180 250 180 250
+drag 250 150 250 150
+# eraser
+click 59 116
+drag 100 90 300 95
+wait 300
+shot PD4
+# scroll test in zoom
+key ctrl+n
+key ctrl+n
+click 300 368
+click 503 200
+wait 300
+shot PD5
+quit

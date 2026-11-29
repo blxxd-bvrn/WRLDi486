@@ -1,0 +1,238 @@
+run WINMINE 7
+wait 800
+click 165 226
+rclick 181 162
+rclick 165 178
+wait 200
+move 165 162
+down
+rclick 165 162
+wait 100
+shot MINE3A
+up
+wait 300
+shot MINE3B
+move 101 162
+down
+up
+move 117 162
+down
+up
+move 133 162
+down
+up
+move 149 162
+down
+up
+move 165 162
+down
+up
+move 197 162
+down
+up
+move 213 162
+down
+up
+move 229 162
+down
+up
+move 101 178
+down
+up
+move 117 178
+down
+up
+move 133 178
+down
+up
+move 149 178
+down
+up
+move 181 178
+down
+up
+move 197 178
+down
+up
+move 213 178
+down
+up
+move 229 178
+down
+up
+move 101 194
+down
+up
+move 117 194
+down
+up
+move 133 194
+down
+up
+move 149 194
+down
+up
+move 165 194
+down
+up
+move 181 194
+down
+up
+move 197 194
+down
+up
+move 213 194
+down
+up
+move 229 194
+down
+up
+move 101 210
+down
+up
+move 117 210
+down
+up
+move 133 210
+down
+up
+move 149 210
+down
+up
+move 181 210
+down
+up
+move 197 210
+down
+up
+move 213 210
+down
+up
+move 229 210
+down
+up
+move 117 226
+down
+up
+move 133 226
+down
+up
+move 149 226
+down
+up
+move 165 226
+down
+up
+move 181 226
+down
+up
+move 197 226
+down
+up
+move 213 226
+down
+up
+move 229 226
+down
+up
+move 101 242
+down
+up
+move 133 242
+down
+up
+move 165 242
+down
+up
+move 181 242
+down
+up
+move 197 242
+down
+up
+move 213 242
+down
+up
+move 229 242
+down
+up
+move 101 258
+down
+up
+move 149 258
+down
+up
+move 165 258
+down
+up
+move 181 258
+down
+up
+move 213 258
+down
+up
+move 229 258
+down
+up
+move 101 274
+down
+up
+move 117 274
+down
+up
+move 133 274
+down
+up
+move 149 274
+down
+up
+move 165 274
+down
+up
+move 197 274
+down
+up
+move 213 274
+down
+up
+move 229 274
+down
+up
+move 101 290
+down
+up
+move 117 290
+down
+up
+move 133 290
+down
+up
+move 149 290
+down
+up
+move 165 290
+down
+up
+move 181 290
+down
+up
+move 197 290
+down
+up
+move 213 290
+down
+up
+move 229 290
+down
+up
+wait 1500
+shot MINE3C
+type Tester
+key enter
+wait 800
+shot MINE3D
+key enter
+wait 500
+shot MINE3E
+quit
+

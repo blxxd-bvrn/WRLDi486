@@ -1,0 +1,23 @@
+wait 500
+run CLOCK
+wait 1000
+click 58 47
+wait 300
+shot CLK2A
+click 70 85
+wait 1200
+shot CLK2B
+drag 222 248 400 330
+wait 1200
+shot CLK2C
+dclick 150 150
+wait 1200
+shot CLK2D
+dclick 150 150
+wait 800
+click 368 28
+wait 1500
+shot CLK2E
+wait 1100
+shot CLK2F
+quit

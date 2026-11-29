@@ -1,0 +1,13 @@
+log boot
+run NOTEPAD C:\WRLD\README.TXT
+log notepad
+run SOL
+log sol
+run WINMINE
+run REVERSI
+run HANGMAN
+run CONTROL
+log six apps
+wait 300
+shot MEM
+quit

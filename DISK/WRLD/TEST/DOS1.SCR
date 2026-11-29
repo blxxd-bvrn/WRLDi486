@@ -1,0 +1,3 @@
+run C:\GAMES\WOLF3D\WOLF3D.EXE /AUTO
+wait 2000
+quit

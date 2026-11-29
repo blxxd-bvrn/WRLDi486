@@ -1,0 +1,18 @@
+run HANGMAN 3
+wait 800
+type dol
+click 333 318
+wait 300
+shot HANG2A
+type ph
+click 45 349
+wait 800
+shot HANG2B
+key enter
+wait 500
+click 42 44
+wait 300
+shot HANG2C
+key esc
+wait 300
+quit

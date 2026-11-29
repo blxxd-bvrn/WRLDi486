@@ -1,0 +1,16 @@
+wait 300
+run SOL TESTWIN
+wait 600
+shot SOL2A
+dclick 62 206
+wait 1500
+shot SOL2B
+wait 3000
+shot SOL2C
+click 300 300
+wait 800
+shot SOL2D
+key enter
+wait 600
+shot SOL2E
+quit

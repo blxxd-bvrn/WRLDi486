@@ -1,0 +1,6 @@
+wait 800
+shot T1A
+click 100 40
+wait 500
+shot T1B
+quit

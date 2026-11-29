@@ -1,0 +1,27 @@
+wait 500
+run CALENDAR
+wait 1000
+shot CAL1A
+type Meeting with Bob
+key enter
+type Gym
+key shift+left
+key shift+left
+shot CAL1B
+key f5
+key f9
+wait 500
+shot CAL1C
+key right
+key down
+key tab
+type Some notes here
+shot CAL1D
+key f8
+wait 300
+shot CAL1E
+key altf4
+wait 500
+shot CAL1F
+key esc
+quit

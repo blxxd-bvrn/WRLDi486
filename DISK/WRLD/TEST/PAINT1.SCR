@@ -1,0 +1,51 @@
+wait 500
+run PBRUSH
+wait 800
+# brush (default) freehand
+drag 100 80 200 120
+# red line
+click 222 391
+click 59 160
+drag 100 150 250 200
+# blue box
+click 244 409
+click 35 182
+drag 260 70 340 130
+# filled ellipse with green
+click 178 391
+click 59 226
+drag 100 220 200 300
+# rounded box
+click 35 204
+drag 300 200 400 280
+# polygon
+click 35 248
+drag 220 230 260 300
+click 280 250
+dclick 250 220
+# roller fill inside the box with yellow
+click 156 409
+click 35 116
+click 300 100
+# text
+click 59 94
+click 120 320
+type Hello
+key enter
+type World
+wait 300
+shot PA2
+# rubber band in progress
+click 59 182
+move 380 70
+down
+move 420 100
+move 440 120
+wait 200
+shot PA3
+up
+# zoom
+key ctrl+n
+wait 300
+shot PA4
+quit

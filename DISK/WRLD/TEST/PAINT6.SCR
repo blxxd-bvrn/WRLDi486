@@ -1,0 +1,23 @@
+wait 500
+run PBRUSH C:\WRLD\WALLPAPR\CASTLE.BMP
+wait 800
+click 59 72
+drag 80 59 159 118
+click 213 47
+click 240 68
+wait 300
+click 213 47
+wait 300
+shot PF1
+click 240 104
+wait 300
+drag 100 80 250 200
+wait 300
+shot PF2
+click 82 47
+click 110 104
+wait 300
+key del
+wait 300
+shot PF3
+quit

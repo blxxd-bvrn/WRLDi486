@@ -1,0 +1,4 @@
+log desktop
+wait 3000
+log later
+quit

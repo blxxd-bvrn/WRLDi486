@@ -1,0 +1,27 @@
+run WINMINE
+wait 800
+click 105 88
+click 120 190
+wait 500
+type 30
+key tab
+type 40
+key tab
+type 999
+key enter
+wait 800
+shot MINE5A
+click 300 300
+wait 2500
+shot MINE5B
+click 105 88
+click 120 136
+wait 500
+key f1
+click 140 88
+click 160 109
+wait 600
+shot MINE5C
+key enter
+wait 300
+quit

@@ -1,0 +1,18 @@
+run HANGMAN 5
+wait 800
+type qxzjkvwy
+wait 600
+key tab
+key enter
+wait 400
+shot HANG4A
+click 42 44
+click 80 164
+wait 500
+shot HANG4B
+key enter
+wait 300
+key f2
+wait 300
+shot HANG4C
+quit

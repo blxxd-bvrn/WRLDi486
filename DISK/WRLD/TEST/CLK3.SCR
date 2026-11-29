@@ -1,0 +1,21 @@
+wait 300
+run CLOCK
+wait 800
+key alt+s
+key d
+wait 500
+key alt+s
+key f
+wait 500
+key down
+key down
+key enter
+wait 1200
+shot CLK3A
+key alt+s
+wait 300
+shot CLK3B
+key a
+wait 800
+shot CLK3C
+quit

@@ -1,0 +1,9 @@
+wait 300
+run REVERSI AUTO SKILL=3
+wait 15000
+shot REV2A
+wait 60000
+shot REV2B
+key enter
+wait 300
+quit

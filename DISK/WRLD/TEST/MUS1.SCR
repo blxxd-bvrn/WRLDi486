@@ -1,0 +1,29 @@
+log boot
+run MUSIC
+wait 600
+log music open
+click 165 85
+click 221 85
+click 277 85
+click 333 85
+click 221 105
+click 333 105
+click 165 125
+click 193 125
+click 249 125
+click 305 125
+wait 200
+key space
+wait 1500
+shot MUS1
+key space
+key f7
+wait 400
+shot MUS2
+key f5
+wait 300
+click 140 100
+click 164 100
+wait 300
+shot MUS3
+quit

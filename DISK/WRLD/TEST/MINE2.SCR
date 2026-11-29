@@ -1,0 +1,6 @@
+run WINMINE 7
+wait 800
+click 165 226
+wait 300
+shot MINE2A
+quit

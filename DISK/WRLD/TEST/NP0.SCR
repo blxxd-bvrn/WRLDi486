@@ -1,0 +1,6 @@
+log start
+run NOTEPAD
+log after
+wait 300
+shot NP0
+quit

@@ -1,0 +1,21 @@
+wait 300
+run SOL SEED=7
+wait 600
+click 40 41
+wait 300
+click 60 125
+wait 1000
+shot SOL3B
+key esc
+wait 300
+click 40 41
+wait 300
+click 60 107
+wait 800
+shot SOL3C
+click 280 100
+wait 300
+shot SOL3D
+key esc
+wait 300
+quit

@@ -1,0 +1,11 @@
+run NOTEPAD
+wait 300
+key alt+f
+wait 300
+shot KB1
+key o
+wait 600
+shot KB2
+key esc
+key esc
+quit

@@ -1,0 +1,12 @@
+wait 500
+run CLOCK
+wait 1500
+shot CLK1A
+wait 1100
+shot CLK1B
+key alt+s
+wait 300
+shot CLK1C
+key esc
+key esc
+quit

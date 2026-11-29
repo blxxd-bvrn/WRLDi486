@@ -1,0 +1,60 @@
+wait 500
+run PBRUSH
+wait 800
+# red filled box via fbox, then roller fill with yellow inside box outline
+click 134 409
+click 35 182
+drag 120 80 220 160
+click 156 409
+click 35 138
+click 150 120
+# curve
+click 134 409
+click 35 160
+drag 250 80 400 80
+drag 300 140 300 140
+drag 350 30 350 30
+# airbrush
+click 222 391
+click 35 94
+drag 120 250 250 270
+# selection + move
+click 59 72
+drag 110 70 230 170
+drag 150 120 300 220
+wait 200
+shot PB1
+# commit by choosing brush, undo
+click 59 138
+key ctrl+z
+wait 200
+shot PB2
+key ctrl+z
+# eraser hover
+click 59 116
+move 300 200
+wait 300
+shot PB3
+# zoom x8 with grid
+key ctrl+n
+key ctrl+n
+key ctrl+n
+wait 300
+shot PB4
+key ctrl+o
+key ctrl+o
+key ctrl+o
+key ctrl+p
+wait 300
+shot PB5
+key esc
+wait 200
+# copy and paste
+click 59 72
+drag 110 70 230 170
+key ctrl+c
+key ctrl+v
+drag 120 80 350 250
+wait 200
+shot PB6
+quit

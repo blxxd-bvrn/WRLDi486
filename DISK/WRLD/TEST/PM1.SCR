@@ -1,0 +1,11 @@
+wait 500
+shot PM1
+click 66 55
+wait 300
+shot PM2
+key esc
+key esc
+dclick 157 360
+wait 400
+shot PM3
+quit

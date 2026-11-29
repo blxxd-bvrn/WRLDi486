@@ -1,0 +1,36 @@
+wait 300
+run CALENDAR C:\WRLD\DATA\WRLD.CAL
+wait 800
+key f4
+wait 300
+key home
+key shift+end
+type 11/30/2026
+shot CAL2A
+key enter
+wait 500
+shot CAL2B
+key f9
+wait 300
+shot CAL2C
+key f6
+wait 300
+shot CAL2D
+key space
+key enter
+wait 300
+shot CAL2E
+click 41 47
+click 70 122
+wait 500
+type C:\WRLD\TEST\CALT.CAL
+key enter
+wait 500
+shot CAL2F
+click 277 47
+click 300 104
+wait 400
+shot CAL2G
+key esc
+quit
+

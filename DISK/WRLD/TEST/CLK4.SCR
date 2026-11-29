@@ -1,0 +1,5 @@
+wait 300
+run CLOCK
+wait 2500
+shot CLK4A
+quit

@@ -1,0 +1,13 @@
+run HANGMAN 3
+wait 800
+shot HANG1A
+type eaz
+wait 300
+shot HANG1B
+type qxjkv
+wait 600
+shot HANG1C
+key enter
+wait 500
+shot HANG1D
+quit

@@ -1,0 +1,18 @@
+log boot
+run WINFILE
+wait 800
+shot FIN1
+run CLOCK
+wait 500
+run CALENDAR
+wait 500
+shot FIN2
+log three apps
+run PBRUSH
+log paint
+run NOTEPAD
+run SOL
+log all
+wait 300
+shot FIN3
+quit

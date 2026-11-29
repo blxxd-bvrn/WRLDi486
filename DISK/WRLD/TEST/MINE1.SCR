@@ -1,0 +1,24 @@
+run WINMINE
+wait 800
+shot MINE1A
+click 165 162
+wait 300
+shot MINE1B
+rclick 101 162
+rclick 117 162
+rclick 117 162
+move 165 210
+down
+wait 200
+shot MINE1C
+up
+wait 1500
+shot MINE1D
+key f2
+wait 300
+key alt+g
+wait 300
+shot MINE1E
+key esc
+key esc
+quit

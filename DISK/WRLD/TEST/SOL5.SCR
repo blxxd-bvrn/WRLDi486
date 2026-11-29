@@ -1,0 +1,29 @@
+wait 300
+run SOL SEED=7
+wait 600
+click 40 41
+wait 300
+click 60 125
+wait 800
+click 200 138
+click 335 162
+click 180 252
+wait 300
+shot SOL5A
+click 307 295
+wait 600
+shot SOL5B
+move 62 200
+down
+move 150 240
+move 200 260
+wait 200
+shot SOL5C
+up
+wait 300
+click 62 100
+wait 200
+click 62 100
+wait 300
+shot SOL5D
+quit

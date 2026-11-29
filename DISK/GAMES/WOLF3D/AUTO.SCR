@@ -1,0 +1,124 @@
+; WRLDenstein 3D automation script (WOLF3D.EXE /AUTO  or /AUTO=file)
+; Time unit = tic (1/70 s).  The game runs at a fixed 2 tics per frame in
+; this mode, so every run is identical.
+; Commands:
+;   WAIT n          let n tics pass
+;   TAP key         press + release a key (takes 6 tics)
+;   HOLD key n      hold a key for n tics (non blocking, use WAIT)
+;   PRESS key / RELEASE key
+;   SHOT            save screen to C:\SHOTS\Wnn.BMP
+;   WARP x y deg    teleport player to tile x,y facing deg (0=E 90=S 180=W 270=N)
+;   GIVE what n     GOLD SILVER MG CHAIN AMMO n HEALTH n LIVES n SCORE n GOD 0/1 EXIT
+;   LEVEL n         next new game starts on floor n
+;   QUIT            exit immediately (end of file also exits)
+; keys: ESC ENTER CTRL SHIFT ALT SPACE UP DOWN LEFT RIGHT F12 TAB BKSP, letters, digits
+WAIT 60
+SHOT
+TAP ENTER
+WAIT 40
+SHOT
+TAP ENTER
+WAIT 30
+SHOT
+TAP ENTER
+WAIT 50
+SHOT
+WAIT 130
+SHOT
+; walk to the cell door, glance around, open it
+HOLD UP 56
+WAIT 58
+HOLD LEFT 20
+WAIT 22
+SHOT
+HOLD RIGHT 20
+WAIT 22
+TAP SPACE
+WAIT 24
+SHOT
+WAIT 44
+SHOT
+; fight the corridor guard with the pistol
+GIVE GOD 1
+TAP CTRL
+WAIT 1
+SHOT
+WAIT 22
+TAP CTRL
+WAIT 26
+TAP CTRL
+WAIT 26
+TAP CTRL
+WAIT 26
+TAP CTRL
+WAIT 6
+SHOT
+WAIT 40
+SHOT
+; collect the clips in the corridor
+HOLD UP 150
+WAIT 150
+SHOT
+; great hall, then treasure and key pickups
+WARP 28 8 270
+WAIT 4
+SHOT
+WARP 29 20 270
+HOLD UP 20
+WAIT 24
+SHOT
+WARP 23 17 270
+HOLD UP 20
+WAIT 24
+SHOT
+; secret push wall
+WARP 22 14 180
+WAIT 2
+TAP SPACE
+WAIT 60
+SHOT
+WAIT 150
+SHOT
+; get the machine gun from the secret room and use it
+WARP 18 13 90
+HOLD UP 10
+WAIT 30
+SHOT
+; knife
+TAP 1
+WAIT 4
+TAP CTRL
+WAIT 8
+SHOT
+TAP 2
+; take a hit from a guard (red flash)
+GIVE GOD 0
+WARP 31 14 0
+WAIT 4
+TAP CTRL
+WAIT 120
+SHOT
+GIVE GOD 1
+TAP 3
+PRESS CTRL
+WAIT 60
+RELEASE CTRL
+WAIT 20
+SHOT
+; ride the elevator
+WARP 33 25 90
+WAIT 4
+TAP SPACE
+WAIT 70
+HOLD UP 70
+WAIT 72
+SHOT
+TAP SPACE
+WAIT 120
+SHOT
+WAIT 200
+SHOT
+TAP ENTER
+WAIT 140
+SHOT
+QUIT

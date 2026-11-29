@@ -1,0 +1,10 @@
+wait 300
+run CALENDAR C:\WRLD\TEST\ALRM.CAL
+wait 30000
+wait 30000
+wait 15000
+shot CAL3B
+key enter
+wait 500
+shot CAL3C
+quit

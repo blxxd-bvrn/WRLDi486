@@ -1,0 +1,98 @@
+               CLASSIC WRLD MUSIC MAKER - HOW TO MAKE A SONG
+               ===============================================
+
+Music Maker works like the pattern-based music studios: you build short
+PATTERNS (one or more bars of drums, bass, chords, melody) and arrange
+them on the SONG timeline.
+
+THE THREE EDITORS (toolbar buttons or F5 / F6 / F7)
+---------------------------------------------------
+  Song (F5)      The song editor. Eight tracks, one column per bar.
+                 Click an empty cell to place the current pattern there.
+                 Drag a block to move it, right-click to delete it,
+                 double-click a block to edit that pattern.
+                 Click the ruler to set the start position.
+                 Click a green light to mute a track; double-click a track
+                 name to rename it.
+
+  Pattern (F6)   The pattern (step) sequencer. One row per channel,
+                 one button per 1/16 note step. Click a step to switch a
+                 note on or off, drag to paint several steps.
+                 Right-click a step to clear it. Click a channel name to
+                 select it, double-click it for its settings, right-click
+                 for more options. Green light = mute (Shift+click = solo).
+
+  Piano (F7)     The piano roll / MIDI editor for the selected channel in
+                 the current pattern.
+                   click empty space .... draw a note (drag to place it)
+                   drag a note .......... move it (time and pitch)
+                   drag a note's end .... change its length
+                   right-click/drag ..... delete notes
+                   double-click a note .. delete it
+                   click the keyboard ... listen to a key
+                   velocity lane ........ drag up/down to set loudness
+                 Snap and zoom are in the View menu; other channels'
+                 notes are shown as grey "ghost notes".
+
+PLAYING AND RECORDING
+---------------------
+  SPACE        Play / stop.
+  PAT / SONG   The toolbar switch: loop the current pattern, or play the
+               whole song.
+  < 01 >       Choose the current pattern (PgUp / PgDn). Click the number
+               to rename it or change its length (1 to 8 bars).
+  - 120 +      Tempo in beats per minute (Shift+click = steps of 10,
+               click the number to type it).
+  Record       Switch on Record, play a pattern and play notes on the
+               computer keyboard; they are recorded on the selected channel.
+
+  The computer keyboard is a piano:
+      2 3   5 6 7   9 0          (black keys)
+     Q W E R T Y U I O P         (upper octave)
+      S D   G H J   L ;          (black keys)
+     Z X C V B N M , . /         (lower octave)
+  [ and ] change the octave. Up / Down select the channel.
+
+SOUNDS
+------
+  Every channel plays one of three kinds of sound (Channel > Settings):
+    * General MIDI instrument - the 128 standard MIDI sounds, played by a
+      MIDI synthesizer on the MPU-401 port (Sound Canvas, wavetable card).
+    * General MIDI drum - one drum of the standard MIDI drum kit.
+    * Custom FM sound - your own sound, played by the FM synthesizer
+      (AdLib, Sound Blaster, Pro Audio Spectrum - OPL2/OPL3 chips).
+
+  Without a MIDI synthesizer, MIDI instruments are played by the FM chip
+  with similar built-in sounds. Without either, everything plays on the
+  PC speaker (one note at a time). Choose in Options > Output Device.
+
+  CUSTOM SOUND EDITOR (F8 or the Sounds button)
+    Each FM sound has two operators. The CARRIER is what you hear; the
+    MODULATOR changes its tone colour (more Level = brighter / harsher).
+      Attack/Decay/Sustain/Release  the volume envelope (shown as a graph)
+      Multiply                      harmonic of the operator
+      Wave                          Sine, Half Sine, Abs Sine, Pulse
+      Feedback                      makes the modulator noisier
+      FM / Additive                 modulate, or mix both operators
+      Fixed Pitch                   for drums: always play the same note
+    Start from a preset, change sliders and press Test (or the Z..M keys).
+    Save Sound / Load Sound share sounds between songs (*.WSN files in
+    C:\WRLD\MUSIC\SOUNDS).
+
+FILES
+-----
+  *.WMM   Music Maker songs (C:\WRLD\MUSIC)
+  *.WSN   custom FM sounds
+  *.MID   Standard MIDI files: File > Export MIDI File writes your song
+          for any MIDI program; File > Import MIDI File reads one into
+          patterns of four bars.
+
+SAMPLE SONGS
+------------
+  WRLDTHEM.WMM   WRLD Theme - synth pop with drums, bass, pad, FM lead
+  PIXQUEST.WMM   Pixel Quest - chiptune made only with custom FM sounds
+  486GROOV.WMM   486 Groove - techno with an FM acid bass line
+  MINUET.WMM     Minuet in G (J. S. Bach) - harpsichord, 3/4 time
+  ODETOJOY.WMM   Ode to Joy (L. v. Beethoven) - piano, strings and bass
+
+Have fun!                                                       THE WRLD

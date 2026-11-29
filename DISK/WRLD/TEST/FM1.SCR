@@ -1,0 +1,15 @@
+wait 300
+run WINFILE
+wait 1500
+shot FM1A
+key tab
+key down
+key down
+key shift+down
+wait 300
+shot FM1B
+click 140 47
+wait 400
+shot FM1C
+key esc
+quit

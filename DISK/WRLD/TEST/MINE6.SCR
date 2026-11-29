@@ -1,0 +1,13 @@
+run WINMINE
+wait 800
+click 105 33
+click 120 81
+wait 600
+shot MINE6A
+click 140 88
+click 160 109
+wait 600
+shot MINE6B
+key enter
+wait 300
+quit

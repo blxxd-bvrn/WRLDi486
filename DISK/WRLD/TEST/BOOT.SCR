@@ -1,0 +1,7 @@
+wait 800
+shot BOOTA
+key altf4
+wait 400
+shot BOOTB
+key enter
+wait 1500

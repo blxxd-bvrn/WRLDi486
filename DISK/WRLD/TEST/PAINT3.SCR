@@ -1,0 +1,21 @@
+wait 500
+run PBRUSH
+wait 800
+click 265 47
+click 300 68
+wait 400
+key bs
+key bs
+key bs
+type 200
+key tab
+key bs
+key bs
+key bs
+type 150
+wait 200
+shot PC1
+key enter
+wait 400
+shot PC2
+quit

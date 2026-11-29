@@ -1,0 +1,26 @@
+wait 300
+run REVERSI
+wait 600
+move 276 190
+wait 200
+shot REV1B
+click 276 190
+wait 150
+shot REV1C
+wait 2500
+shot REV1D
+click 148 71
+wait 300
+shot REV1E
+click 160 92
+wait 2000
+shot REV1F
+click 190 71
+wait 300
+click 210 147
+wait 300
+click 190 71
+wait 300
+shot REV1G
+key esc
+quit

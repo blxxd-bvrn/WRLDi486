@@ -1,0 +1,32 @@
+wait 500
+log before
+run PBRUSH
+wait 800
+# fg green, bg blue (right click)
+click 178 391
+rclick 244 409
+wait 300
+click 59 248
+drag 120 80 200 90
+click 220 160
+click 150 170
+dclick 110 150
+wait 300
+# roller with right button
+click 35 138
+rclick 150 120
+wait 300
+shot PE1
+key altf4
+wait 300
+key n
+wait 300
+wait 500
+log after
+run PBRUSH C:\WRLD\WALLPAPR\STARS.BMP
+wait 800
+shot PE2
+key altf4
+wait 300
+log after2
+quit
